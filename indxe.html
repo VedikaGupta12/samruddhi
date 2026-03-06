@@ -1,0 +1,91 @@
+# samruddhi
+<!DOCTYPE html>
+<html>
+<head>
+<title>AJAX Search Suggestion</title>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<style>
+
+body{
+font-family: Arial;
+margin:50px;
+}
+
+#search-box{
+width:300px;
+padding:10px;
+font-size:16px;
+}
+
+#suggestions{
+width:300px;
+border:1px solid #ccc;
+display:none;
+background:#fff;
+}
+
+.suggest-item{
+padding:8px;
+cursor:pointer;
+}
+
+.suggest-item:hover{
+background:#f0f0f0;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>AJAX Search Suggestion</h2>
+
+<input type="text" id="search-box" placeholder="Search here...">
+
+<div id="suggestions"></div>
+
+<script>
+
+$(document).ready(function(){
+
+$("#search-box").keyup(function(){
+
+var query = $(this).val();
+
+if(query.length > 0){
+
+$.ajax({
+url:"search.php",
+method:"POST",
+data:{query:query},
+
+success:function(data){
+$("#suggestions").html(data);
+$("#suggestions").show();
+}
+
+});
+
+}
+else{
+$("#suggestions").hide();
+}
+
+});
+
+$(document).on("click",".suggest-item",function(){
+
+$("#search-box").val($(this).text());
+$("#suggestions").hide();
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
